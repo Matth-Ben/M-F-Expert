@@ -198,6 +198,8 @@ composer require wpackagist-plugin/<slug>
 cd public && wp --path=wordpress <commande>
 ```
 
+**Déploiement** : `.github/workflows/build.yml` (push sur `main`) fait `composer install --no-dev` + `pnpm build` et commite le résultat (vendor, core, plugins, `build/`, `dist/`) sur la branche `production`, que le serveur Infomaniak récupère par `git pull` (clé de déploiement en lecture seule). Procédure : `DEPLOY.md`. Ne jamais commiter sur `production` à la main.
+
 Vérifications utiles (Composer affiche des avertissements de dépréciation PHP 8.4 : `php -d error_reporting=0 /usr/local/bin/composer …`) :
 - PHP : `php -l` sur les fichiers modifiés ; `public/app/debug.log` (vider avant un test pour ne lire que les nouvelles entrées).
 - Blocs enregistrés : `wp eval` sur `WP_Block_Type_Registry`, ou `GET /wp/v2/block-types/wpg`.

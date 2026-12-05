@@ -65,6 +65,8 @@ Ajouter un plugin : `composer require wpackagist-plugin/<slug>`.
 
 ## Production
 
+Déploiement Infomaniak (CI GitHub Actions → branche `production` → `git pull` sur le serveur) : voir [`DEPLOY.md`](DEPLOY.md). Ce que fait la CI :
+
 ```bash
 composer install --no-dev --optimize-autoloader
 cd public/app/themes/custom-theme && pnpm install --frozen-lockfile && pnpm build

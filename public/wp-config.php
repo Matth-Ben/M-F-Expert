@@ -24,6 +24,12 @@ function env(string $key, $default = null) {
 
 define('WP_ENVIRONMENT_TYPE', env('APP_ENV', 'production'));
 
+// Production : WordPress et les plugins sont livrés par la CI (branche `production`).
+// Pas de mise à jour ni d'installation depuis l'admin (conflit avec git) : composer update en local.
+if (WP_ENVIRONMENT_TYPE === 'production') {
+    define('DISALLOW_FILE_MODS', true);
+}
+
 define('DB_NAME', env('DB_NAME'));
 define('DB_USER', env('DB_USER'));
 define('DB_PASSWORD', env('DB_PASSWORD'));
@@ -61,5 +67,7 @@ define('WPLANG', 'fr_FR');
 // Forcer la méthode directe pour les mises à jour (pas de FTP)
 define('FS_METHOD', 'direct');
 
-define('ABSPATH', __DIR__ . '/wordpress/');
+if (!defined('ABSPATH')) {
+    define('ABSPATH', __DIR__ . '/wordpress/');
+}
 require_once ABSPATH . 'wp-settings.php';

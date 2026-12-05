@@ -1,0 +1,110 @@
+# Build de production.
+#
+# À chaque push sur `main` : composer install (WordPress + plugins + vendor) et
+# build du thème (blocs + Vite), puis le résultat complet est commité sur la
+# branche `production`. Le serveur Infomaniak ne fait qu'un `git pull` de cette
+# branche : ni Composer ni Node ne sont nécessaires sur l'hébergement.
+#
+# Étape facultative : si les secrets INFOMANIAK_SSH_* sont définis, la CI se
+# connecte au serveur et y met à jour le code elle-même (voir DEPLOY.md).
+
+name: Build & deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  THEME_DIR: public/app/themes/custom-theme
+  BUILD_BRANCH: production
+  # Un `if:` d'étape ne voit pas les secrets ni l'env de l'étape elle-même.
+  HAS_SSH: ${{ secrets.INFOMANIAK_SSH_HOST != '' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- PHP : WordPress, plugins, vendor ---------------------------------
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer:v2
+          coverage: none
+
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      - name: composer install
+        run: composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+
+      # --- Thème : blocs (@wordpress/scripts) + Vite ------------------------
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: ${{ env.THEME_DIR }}/pnpm-lock.yaml
+
+      - name: pnpm install & build
+        working-directory: ${{ env.THEME_DIR }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          rm -f dist/hot
+
+      # --- Commit du résultat sur la branche de production ------------------
+      - name: Commit build on ${{ env.BUILD_BRANCH }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+
+          # Fichiers ignorés dans `main` mais nécessaires en production.
+          git add -f vendor public/wordpress public/app/plugins \
+            "$THEME_DIR/dist" "$THEME_DIR/build"
+          # Fichiers de développement inutiles sur le serveur.
+          git rm -r -q --cached --ignore-unmatch .claude CLAUDE.md .github
+
+          tree=$(git write-tree)
+          git fetch --depth=1 origin "$BUILD_BRANCH" 2>/dev/null || true
+          parent=$(git rev-parse -q --verify "origin/$BUILD_BRANCH" || true)
+
+          if [ -n "$parent" ] && [ "$(git rev-parse "$parent^{tree}")" = "$tree" ]; then
+            echo "Aucun changement à déployer."
+            exit 0
+          fi
+
+          commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} \
+            -m "Build ${GITHUB_SHA::7} — $(git log -1 --format=%s)")
+          git push origin "$commit:refs/heads/$BUILD_BRANCH"
+
+      # --- Facultatif : met à jour le serveur Infomaniak --------------------
+      - name: Deploy to Infomaniak
+        env:
+          SSH_HOST: ${{ secrets.INFOMANIAK_SSH_HOST }}
+          SSH_USER: ${{ secrets.INFOMANIAK_SSH_USER }}
+          SSH_KEY: ${{ secrets.INFOMANIAK_SSH_KEY }}
+          SSH_PATH: ${{ secrets.INFOMANIAK_PATH }}
+        if: env.HAS_SSH == 'true'
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/deploy "$SSH_USER@$SSH_HOST" \
+            "cd '$SSH_PATH' && git fetch origin $BUILD_BRANCH && git reset --hard origin/$BUILD_BRANCH"

@@ -1,0 +1,66 @@
+{
+  "_sprite-BFdVBmGM.svg": {
+    "file": "src/sprite-BFdVBmGM.svg",
+    "src": "_sprite-BFdVBmGM.svg"
+  },
+  "node_modules/.pnpm/@fontsource+caveat@5.3.0/node_modules/@fontsource/caveat/files/caveat-latin-500-normal.woff": {
+    "file": "src/caveat-latin-500-normal-Do9veZfZ.woff",
+    "src": "node_modules/.pnpm/@fontsource+caveat@5.3.0/node_modules/@fontsource/caveat/files/caveat-latin-500-normal.woff"
+  },
+  "node_modules/.pnpm/@fontsource+caveat@5.3.0/node_modules/@fontsource/caveat/files/caveat-latin-500-normal.woff2": {
+    "file": "src/caveat-latin-500-normal-B9SDL8cy.woff2",
+    "src": "node_modules/.pnpm/@fontsource+caveat@5.3.0/node_modules/@fontsource/caveat/files/caveat-latin-500-normal.woff2"
+  },
+  "node_modules/.pnpm/@fontsource+dm-serif-display@5.3.0/node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff": {
+    "file": "src/dm-serif-display-latin-400-normal-_kVFYEpx.woff",
+    "src": "node_modules/.pnpm/@fontsource+dm-serif-display@5.3.0/node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff"
+  },
+  "node_modules/.pnpm/@fontsource+dm-serif-display@5.3.0/node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2": {
+    "file": "src/dm-serif-display-latin-400-normal-C5_t9oOD.woff2",
+    "src": "node_modules/.pnpm/@fontsource+dm-serif-display@5.3.0/node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2"
+  },
+  "node_modules/.pnpm/@fontsource-variable+montserrat@5.3.0/node_modules/@fontsource-variable/montserrat/files/montserrat-cyrillic-ext-wght-normal.woff2": {
+    "file": "src/montserrat-cyrillic-ext-wght-normal-CO5hGrJv.woff2",
+    "src": "node_modules/.pnpm/@fontsource-variable+montserrat@5.3.0/node_modules/@fontsource-variable/montserrat/files/montserrat-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/.pnpm/@fontsource-variable+montserrat@5.3.0/node_modules/@fontsource-variable/montserrat/files/montserrat-cyrillic-wght-normal.woff2": {
+    "file": "src/montserrat-cyrillic-wght-normal-EAA9jha_.woff2",
+    "src": "node_modules/.pnpm/@fontsource-variable+montserrat@5.3.0/node_modules/@fontsource-variable/montserrat/files/montserrat-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/.pnpm/@fontsource-variable+montserrat@5.3.0/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-ext-wght-normal.woff2": {
+    "file": "src/montserrat-latin-ext-wght-normal-BsZE-iaG.woff2",
+    "src": "node_modules/.pnpm/@fontsource-variable+montserrat@5.3.0/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/.pnpm/@fontsource-variable+montserrat@5.3.0/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2": {
+    "file": "src/montserrat-latin-wght-normal-l_AIctKy.woff2",
+    "src": "node_modules/.pnpm/@fontsource-variable+montserrat@5.3.0/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2"
+  },
+  "node_modules/.pnpm/@fontsource-variable+montserrat@5.3.0/node_modules/@fontsource-variable/montserrat/files/montserrat-vietnamese-wght-normal.woff2": {
+    "file": "src/montserrat-vietnamese-wght-normal-k7S-YeeD.woff2",
+    "src": "node_modules/.pnpm/@fontsource-variable+montserrat@5.3.0/node_modules/@fontsource-variable/montserrat/files/montserrat-vietnamese-wght-normal.woff2"
+  },
+  "src/editor/editor.css": {
+    "file": "src/editor-CyRoDOBl.css",
+    "src": "src/editor/editor.css",
+    "isEntry": true,
+    "name": "editor",
+    "names": [
+      "editor.css"
+    ]
+  },
+  "src/scripts/app.js": {
+    "file": "src/app-Dyks6GB8.js",
+    "name": "app",
+    "src": "src/scripts/app.js",
+    "isEntry": true
+  },
+  "src/stylesheets/styles.css": {
+    "file": "src/styles-D1wtEMx8.css",
+    "src": "src/stylesheets/styles.css",
+    "isEntry": true,
+    "name": "styles",
+    "names": [
+      "styles.css"
+    ]
+  }
+}

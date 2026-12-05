@@ -1,0 +1,4 @@
+/* Conteneur : 1240 px max, marges 20 px (mobile) / 40 px (bureau). */
+@utility container {
+	@apply mx-auto w-full max-w-site px-5 lg:px-10;
+}

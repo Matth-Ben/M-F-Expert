@@ -3,7 +3,7 @@
         'name' => 'wp-gutenberg/site',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '79c69f1643aad113819aefa8c4abe8a10883fb7c',
+        'reference' => '380ca98b8d274d812c5933277f2a972146058456',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -55,7 +55,7 @@
         'wp-gutenberg/site' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '79c69f1643aad113819aefa8c4abe8a10883fb7c',
+            'reference' => '380ca98b8d274d812c5933277f2a972146058456',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

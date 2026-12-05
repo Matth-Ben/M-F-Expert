@@ -21,7 +21,8 @@ Sur le serveur Infomaniak (en SSH) :
 ```bash
 ssh-keygen -t ed25519 -C "infomaniak-mfexpert" -f ~/.ssh/github_mfexpert -N ""
 cat >> ~/.ssh/config <<'EOF'
-Host github.com
+
+Host github-mfexpert
   HostName github.com
   User git
   IdentityFile ~/.ssh/github_mfexpert
@@ -34,7 +35,9 @@ cat ~/.ssh/github_mfexpert.pub
 Copier la clé publique affichée dans GitHub : dépôt **Matth-Ben/M-F-Expert → Settings → Deploy keys → Add deploy key**, titre « Infomaniak », **sans** cocher « Allow write access ».
 (En ligne de commande : `gh repo deploy-key add cle.pub --repo Matth-Ben/M-F-Expert --title Infomaniak`.)
 
-Vérifier : `ssh -T git@github.com` → « Hi Matth-Ben/M-F-Expert! You've successfully authenticated… ».
+Vérifier : `ssh -T git@github-mfexpert` → « Hi Matth-Ben/M-F-Expert! You've successfully authenticated… ».
+
+Une clé de déploiement ne donne accès qu'à **un seul** dépôt : chaque projet hébergé sur le serveur a donc sa clé et son alias `github-<projet>` (jamais `Host github.com`, qui ferait utiliser la clé d'un autre projet). Le dépôt cloné garde l'alias dans son adresse : les `git pull` / `git fetch` suivants prennent la bonne clé.
 
 ## 2. Premier déploiement sur le serveur
 
@@ -42,7 +45,7 @@ La branche `production` est créée par le premier passage de la CI (push sur `m
 
 ```bash
 cd ~/sites                                   # dossier du site chez Infomaniak
-git clone -b production git@github.com:Matth-Ben/M-F-Expert.git mfexpert
+git clone -b production git@github-mfexpert:Matth-Ben/M-F-Expert.git mfexpert
 cd mfexpert
 cp .env.example .env                         # APP_ENV=production, WP_HOME, WP_SITEURL=…/wordpress, DB_*, salts, WP_DEBUG=false
 mkdir -p public/app/uploads

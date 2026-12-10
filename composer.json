@@ -3,15 +3,13 @@
   "type": "project",
   "require": {
     "php": ">=8.1",
-    "johnpbloch/wordpress-core": "^7.1",
+    "johnpbloch/wordpress-core": "^7.2",
     "johnpbloch/wordpress-core-installer": "^2.0",
     "composer/installers": "^2.2",
     "oomphinc/composer-installers-extender": "^2.0",
     "wpackagist-plugin/matomo": "^5.13",
-    "wpackagist-plugin/relevanssi": "^4.28",
-    "wpackagist-plugin/simple-history": "^5.36",
-    "wpackagist-plugin/wordfence": "^9.1",
-    "wpackagist-plugin/wp-health": "^2.28",
+    "wpackagist-plugin/simple-history": "^5.38",
+    "wpackagist-plugin/wordfence": "^9.2",
     "wpackagist-plugin/wp-seopress": "^10.4"
   },
   "repositories": [

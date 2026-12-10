@@ -23,11 +23,11 @@ Site vitrine de **M&F Expert** (espace anti-poux à Viriat), d'après la maquett
 
 **Stack**
 
-- **Backend** : PHP 8.2+, WordPress 7.1 (`johnpbloch/wordpress-core`), tout via Composer (core et plugins non versionnés). `public/wp-config.php` lit le `.env` racine.
+- **Backend** : PHP 8.2+, WordPress 7.2 (`johnpbloch/wordpress-core`), tout via Composer (core et plugins non versionnés). `public/wp-config.php` lit le `.env` racine.
 - **Templates** : PHP natif (hiérarchie WordPress + `parts/`), helpers `wpg_*`.
 - **Blocs** : blocs Gutenberg **dynamiques** (`block.json` + `edit.js` + `render.php`), compilés par `@wordpress/scripts` v34 (Node 22.0 local ; les versions ≥ 35 exigent Node ≥ 22.12).
 - **Front** : Vite 7 + Tailwind CSS v4, GSAP (+ SplitText), Barba.js, Lenis. JS en `.js`/`.ts` dans `src/scripts/`. Polices auto-hébergées via `@fontsource` (DM Serif Display, Montserrat variable, Caveat — remplace « Buffalo » de la charte en attendant le fichier).
-- **Plugins** : uniquement des plugins **gratuits** de wordpress.org via wpackagist (SEOPress, Matomo, Relevanssi, Simple History, Wordfence, WP Health). Aucun plugin payant ni privé.
+- **Plugins** : uniquement des plugins **gratuits** de wordpress.org via wpackagist (SEOPress, Matomo, Simple History, Wordfence). Aucun plugin payant ni privé.
 - **Langue** : `fr_FR`, text domain `wp-gutenberg`.
 
 **Arborescence**

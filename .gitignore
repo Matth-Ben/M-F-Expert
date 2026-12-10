@@ -5,7 +5,6 @@
 /public/app/uploads/
 /.env
 auth.json
-/public/app/mu-plugins/InitUmbrella.php
 # WordPress runtime
 /public/app/debug.log
 /public/app/cache/

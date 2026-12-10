@@ -200,6 +200,8 @@ cd public && wp --path=wordpress <commande>
 
 **Déploiement** : `.github/workflows/build.yml` (push sur `main`) fait `composer install --no-dev` + `pnpm build` et commite le résultat (vendor, core, plugins, `build/`, `dist/`) sur la branche `production`, que le serveur Infomaniak récupère par `git pull` (clé de déploiement en lecture seule). Procédure : `DEPLOY.md`. Ne jamais commiter sur `production` à la main.
 
+**Cloudflare** (DNS proxifié devant Infomaniak, plan Free) : `public/wp-config.php` remplace `REMOTE_ADDR` par `CF-Connecting-IP` uniquement pour les requêtes venant des plages Cloudflare. Règles WAF / limite de débit / en-têtes décrites dans `DEPLOY.md` : ne jamais filtrer `/wp-json/`, `admin-post.php` (formulaire de contact), `wp-cron.php`, Matomo ; mails en « DNS only ».
+
 Vérifications utiles (Composer affiche des avertissements de dépréciation PHP 8.4 : `php -d error_reporting=0 /usr/local/bin/composer …`) :
 - PHP : `php -l` sur les fichiers modifiés ; `public/app/debug.log` (vider avant un test pour ne lire que les nouvelles entrées).
 - Blocs enregistrés : `wp eval` sur `WP_Block_Type_Registry`, ou `GET /wp/v2/block-types/wpg`.

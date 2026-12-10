@@ -102,3 +102,48 @@ Puis, sur le serveur, après la CI : `git pull --ff-only` et les commandes ci-de
 ```bash
 cd public && wp --path=wordpress core update-db && wp --path=wordpress rewrite flush
 ```
+
+## Cloudflare devant le site
+
+Protection DDoS, pare-feu et en-têtes de sécurité gratuits. Le site reste hébergé chez Infomaniak ; seul le DNS passe chez Cloudflare.
+
+1. dash.cloudflare.com > « Add a domain » > `mfexpert-antipoux.fr`, plan Free.
+2. Comparer les enregistrements importés avec la zone DNS du Manager Infomaniak : A/AAAA de `@` et `www` en **proxied** (nuage orange) ; **tout ce qui touche aux mails en « DNS only »** (nuage gris) : MX, SPF, DKIM, DMARC, `autoconfig`/`autodiscover` (sinon la messagerie et l'envoi du formulaire de contact cassent).
+3. Chez Infomaniak : désactiver DNSSEC, puis remplacer les serveurs de noms par ceux de Cloudflare (bascule en quelques minutes à 24 h, sans coupure). Une fois la zone active, DNSSEC peut être réactivé côté Cloudflare.
+4. Réglages Cloudflare : SSL/TLS « Full (strict) » + « Always Use HTTPS » ; niveau de sécurité « Medium » ; **pas de Bot Fight Mode** (bloque les tâches planifiées, sans exception possible en plan gratuit) ; pas de règle « Cache Everything » (admin, formulaire) ; Rocket Loader désactivé (casse les modules JS et Barba).
+5. Règles (Sécurité › Règles de sécurité, Règles › Transform Rules) :
+   - **Bloquer** : `xmlrpc.php`, chemins en `/.` (sauf `/.well-known/`, renouvellement du certificat), `readme.html`, `license.txt`, `wp-config`, `debug.log`, `install.php`, `setup-config.php` ; tout `.php` sous `/app/uploads/`.
+   - **Managed Challenge** : `wp-login.php` et `/wordpress/wp-admin/` (sauf `admin-ajax.php` et `admin-post.php` : le formulaire de contact passe par `admin-post.php`).
+   - **Limite de débit** (une seule règle en plan gratuit) : `POST` sur `wp-login.php` ou `admin-post.php` (connexion + formulaire de contact), 5 par 10 s et par IP → blocage 10 s.
+   - **En-têtes de réponse** : `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
+   - Ne jamais filtrer `/wp-json/` (éditeur de blocs, panneaux `wpg/v1/fragment`), `wp-cron.php` ni le suivi Matomo (`/app/plugins/matomo/`).
+
+Expressions prêtes à coller (« Edit expression ») :
+
+```
+# Bloquer
+(http.request.uri.path contains "xmlrpc.php")
+or (http.request.uri.path contains "/." and not starts_with(http.request.uri.path, "/.well-known/"))
+or (http.request.uri.path contains "readme.html") or (http.request.uri.path contains "license.txt")
+or (http.request.uri.path contains "wp-config") or (http.request.uri.path contains "debug.log")
+or (http.request.uri.path contains "install.php") or (http.request.uri.path contains "setup-config.php")
+or (starts_with(http.request.uri.path, "/app/uploads/") and http.request.uri.path contains ".php")
+
+# Managed Challenge
+(http.request.uri.path contains "wp-login.php")
+or (starts_with(http.request.uri.path, "/wordpress/wp-admin/")
+    and not http.request.uri.path contains "admin-ajax.php"
+    and not http.request.uri.path contains "admin-post.php")
+
+# Limite de débit
+http.request.method eq "POST" and (http.request.uri.path contains "wp-login.php" or http.request.uri.path contains "admin-post.php")
+```
+
+`wp-config.php` rétablit l'IP du visiteur (en-tête `CF-Connecting-IP`) seulement pour les requêtes venant des plages de Cloudflare : comparer de temps en temps la liste avec https://www.cloudflare.com/ips. Dans Wordfence > Tous les réglages > « How does Wordfence get IPs », garder **« Use PHP's built-in REMOTE_ADDR »** (déjà corrigé par `wp-config.php`). SSH et `git pull` ne changent pas.
+
+Vérifier après la bascule :
+
+```bash
+curl -sI https://mfexpert-antipoux.fr/ | grep -i 'cf-ray\|x-frame\|x-content-type'   # Cloudflare + en-têtes de sécurité
+curl -s -o /dev/null -w '%{http_code}\n' https://mfexpert-antipoux.fr/xmlrpc.php      # 403 attendu
+```

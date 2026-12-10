@@ -49,6 +49,9 @@ define('WP_DEBUG', filter_var(env('WP_DEBUG', false), FILTER_VALIDATE_BOOLEAN));
 if (WP_DEBUG) {
   define('WP_DEBUG_LOG', true);
   define('WP_DEBUG_DISPLAY', true);
+} else {
+  // Never print PHP errors (server paths) to visitors; they still go to the server log.
+  ini_set('display_errors', '0');
 }
 
 // Salts (à remplir)

@@ -64,6 +64,35 @@ define('NONCE_SALT', env('NONCE_SALT', 'change-me'));
 // Langue du site
 define('WPLANG', 'fr_FR');
 
+// Behind Cloudflare (proxied DNS): restore the visitor's IP (logs, Wordfence, Matomo, Simple History),
+// only when the request really comes from Cloudflare, so the header cannot be spoofed.
+// Ranges: https://www.cloudflare.com/ips (checked 2026-12-10).
+(static function (): void {
+  $remote  = $_SERVER['REMOTE_ADDR'] ?? '';
+  $visitor = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '';
+  if ($remote === '' || $visitor === '' || !filter_var($visitor, FILTER_VALIDATE_IP)) return;
+  $ranges = [
+    '173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18',
+    '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17',
+    '162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
+    '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32',
+    '2a06:98c0::/29', '2c0f:f248::/32',
+  ];
+  $ip = @inet_pton($remote);
+  if ($ip === false) return;
+  foreach ($ranges as $range) {
+    [$subnet, $bits] = explode('/', $range);
+    $net = inet_pton($subnet);
+    if (strlen($net) !== strlen($ip)) continue;
+    $bytes = intdiv((int) $bits, 8);
+    $rest  = (int) $bits % 8;
+    if (substr($ip, 0, $bytes) !== substr($net, 0, $bytes)) continue;
+    if ($rest && ((ord($ip[$bytes]) ^ ord($net[$bytes])) & (0xFF << (8 - $rest)) & 0xFF)) continue;
+    $_SERVER['REMOTE_ADDR'] = $visitor;
+    return;
+  }
+})();
+
 // Forcer la méthode directe pour les mises à jour (pas de FTP)
 define('FS_METHOD', 'direct');
 

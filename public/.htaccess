@@ -1,6 +1,10 @@
 # web/.htaccess
 RewriteEngine On
 
+# Thèmes : seuls les fichiers compilés et publics sont servis (build/, dist/, public/, screenshot.png).
+# Sources, PHP appelé en direct (qui afficherait une erreur avec le chemin du serveur), package.json… → 403.
+RewriteRule ^app/themes/[^/]+/(?!build/|dist/|public/|screenshot\.png$) - [F,L]
+
 # Si tu veux que /wp-admin et /wp-login restent corrects :
 RewriteRule ^wp-admin$ wp-admin/ [R=301,L]
 

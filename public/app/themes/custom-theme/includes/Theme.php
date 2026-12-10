@@ -23,6 +23,7 @@ final class Theme {
 	private const SERVICES = array(
 		Core\Setup::class,
 		Core\Cleanup::class,
+		Core\Security::class,
 		Core\Media::class,
 		Core\Assets::class,
 		Core\ContactLinks::class,

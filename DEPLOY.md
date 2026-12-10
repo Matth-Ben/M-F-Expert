@@ -140,7 +140,7 @@ or (starts_with(http.request.uri.path, "/wordpress/wp-admin/")
 http.request.method eq "POST" and (http.request.uri.path contains "wp-login.php" or http.request.uri.path contains "admin-post.php")
 ```
 
-`wp-config.php` rétablit l'IP du visiteur (en-tête `CF-Connecting-IP`) seulement pour les requêtes venant des plages de Cloudflare : comparer de temps en temps la liste avec https://www.cloudflare.com/ips. Dans Wordfence > Tous les réglages > « How does Wordfence get IPs », garder **« Use PHP's built-in REMOTE_ADDR »** (déjà corrigé par `wp-config.php`). SSH et `git pull` ne changent pas.
+`wp-config.php` rétablit l'IP du visiteur (en-tête `CF-Connecting-IP`) seulement pour les requêtes venant des plages de Cloudflare : comparer de temps en temps la liste avec https://www.cloudflare.com/ips. Dans Wordfence > Tous les réglages > « How does Wordfence get IPs », garder **« Use PHP's built-in REMOTE_ADDR »** (déjà corrigé par `wp-config.php`). Force brute : blocage après 5 échecs de connexion et 5 demandes de mot de passe oublié (sur 4 h, blocage 4 h). Pare-feu en mode de base : ne pas lancer l'« optimisation » du WAF, elle écrirait dans `public/.user.ini` (versionné, écrasé au prochain déploiement). SSH et `git pull` ne changent pas.
 
 Vérifier après la bascule :
 

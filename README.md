@@ -56,10 +56,8 @@ Uniquement des plugins gratuits, installés depuis wordpress.org via [wpackagist
 | --- | --- |
 | SEOPress (gratuit) | SEO — blocs `wpseopress/faq-block` et `wpseopress/sitemap` autorisés dans l'éditeur |
 | Matomo | Statistiques |
-| Relevanssi | Recherche |
 | Simple History | Journal d'activité |
 | Wordfence | Sécurité |
-| WP Health | Santé du site |
 
 Ajouter un plugin : `composer require wpackagist-plugin/<slug>`.
 

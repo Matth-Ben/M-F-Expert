@@ -6,7 +6,7 @@
   "title": "Tarif",
   "category": "wpg",
   "icon": "tag",
-  "description": "Une ligne de tarif : icône, nom, description et prix (dans un bloc Tarifs).",
+  "description": "Une ligne de tarif : icône, nom, description, durée et prix (dans un bloc Tarifs).",
   "textdomain": "wp-gutenberg",
   "parent": [
     "wpg/prices"
@@ -42,6 +42,18 @@
     "price": {
       "type": "string",
       "default": "[PRIX]"
+    },
+    "pricePrefix": {
+      "type": "string",
+      "default": ""
+    },
+    "duration": {
+      "type": "string",
+      "default": ""
+    },
+    "showClock": {
+      "type": "boolean",
+      "default": true
     },
     "name": {
       "type": "string",

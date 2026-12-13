@@ -211,6 +211,14 @@ function wpg_phone_url(): string {
 }
 
 /**
+ * mailto: link to the email of Réglages > Coordonnées, or the Contact page when it is empty (token #email).
+ */
+function wpg_email_url(): string {
+	$email = sanitize_email( wpg_contact()['email'] );
+	return $email ? 'mailto:' . $email : wpg_contact_page_url();
+}
+
+/**
  * Target of every « Une question ? » / « Chat » button.
  */
 function wpg_chat_url(): string {
@@ -245,7 +253,7 @@ function wpg_footer(): array {
 }
 
 /**
- * Resolve a link typed in the back-office: tokens #appeler / #chat (Coordonnées), else the URL itself.
+ * Resolve a link typed in the back-office: tokens #appeler / #chat / #email (Coordonnées), else the URL itself.
  */
 function wpg_link_url( string $url ): string {
 	return \WPGutenberg\Core\ContactLinks::url( $url );

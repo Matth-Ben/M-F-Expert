@@ -8,7 +8,7 @@
  * Description: Accueil v2 : hero, réassurance, accroche, prestations, méthode, bienvenue, tarifs, différence, FAQ.
  *
  * Maquette « Flyer v2 ». Photos à choisir dans les blocs (mediaId non versionné).
- * `#appeler` / `#chat` : liens résolus depuis Réglages > Coordonnées (includes/Core/ContactLinks.php).
+ * `#email` / `#chat` : liens résolus depuis Réglages > Coordonnées (includes/Core/ContactLinks.php).
  *
  * @package WPGutenberg
  */
@@ -17,7 +17,7 @@
 <!-- wp:wpg/hero {"variant":"home"} -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#appeler">Appelez-nous</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#email">Prendre rendez-vous</a></div>
 <!-- /wp:button --><!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/nos-prestations/">Voir nos prestations</a></div>
 <!-- /wp:button --></div>
@@ -44,9 +44,9 @@
 <p>Une méthode manuelle et mécanique pour le traitement des poux et lentes, sans produits chimiques. Une solution douce et respectueuse du cuir chevelu.</p>
 <!-- /wp:paragraph -->
 <!-- /wp:wpg/service -->
-<!-- wp:wpg/service {"icon":"home","title":"Protéger votre maison","linkText":"Nous contacter","linkUrl":"/contact/"} -->
+<!-- wp:wpg/service {"icon":"home","title":"Protéger votre maison","linkText":"Voir la location","linkUrl":"/tarifs/"} -->
 <!-- wp:paragraph -->
-<p>Du matériel de nettoyage pour traiter notre environnement est disponible à la location chez M&amp;F Expert, pour un intérieur sain.</p>
+<p>Du matériel de nettoyage professionnel est disponible à la location chez M&amp;F Expert, à la journée ou au week-end, pour un intérieur sain et éviter les récidives.</p>
 <!-- /wp:paragraph -->
 <!-- /wp:wpg/service -->
 <!-- wp:wpg/service-family {"icon":"users","title":"Toute la famille","text":"Votre espace anti-poux accueille tous les membres de la famille, enfants et parents."} /-->
@@ -55,7 +55,7 @@
 <!-- wp:wpg/steps {"anchor":"methode"} -->
 <!-- wp:wpg/step {"title":"Diagnostiquer","text":"Nous examinons le cuir chevelu pour confirmer la présence de poux et de lentes."} /-->
 <!-- wp:wpg/step {"title":"Traiter","text":"Une méthode manuelle et mécanique, sans produits chimiques."} /-->
-<!-- wp:wpg/step {"title":"Contrôler","text":"Un contrôle pour s’assurer d’un résultat durable."} /-->
+<!-- wp:wpg/step {"title":"Contrôler","text":"Une séance de contrôle à 7-10 jours pour valider la fin du traitement."} /-->
 <!-- wp:wpg/step {"title":"Accompagner","text":"Des explications détaillées et un protocole à suivre à la maison."} /-->
 <!-- /wp:wpg/steps -->
 
@@ -73,11 +73,11 @@
 <!-- /wp:buttons -->
 <!-- /wp:wpg/text-media -->
 
-<!-- wp:wpg/prices {"anchor":"tarifs"} -->
-<!-- wp:wpg/price {"icon":"search","name":"Diagnostic & traitement","description":"Poux et lentes, méthode manuelle et mécanique"} /-->
-<!-- wp:wpg/price {"icon":"check","name":"Suivi & contrôle","description":"Pour s’assurer d’un résultat durable"} /-->
-<!-- wp:wpg/price {"icon":"heart","name":"Conseils personnalisés","description":"Prévenir une nouvelle infestation"} /-->
-<!-- wp:wpg/price {"icon":"home","name":"Location de matériel de nettoyage","description":"Pour traiter votre intérieur"} /-->
+<!-- wp:wpg/prices {"anchor":"tarifs","buttonText":"Écrivez-nous pour prendre rendez-vous","buttonUrl":"#email","note":"Formule famille et location de matériel : \u003ca href=\u0022/tarifs/\u0022\u003evoir tous nos tarifs\u003c/a\u003e"} -->
+<!-- wp:wpg/price {"icon":"search","name":"Diagnostic \u0026 contrôle","description":"Vérification du cuir chevelu et conseils personnalisés","duration":"~ 15-20 min","price":"XX\u00a0€"} /-->
+<!-- wp:wpg/price {"icon":"users","name":"Séance cheveux courts / enfant","description":"Traitement manuel \u0026 mécanique, respectueux du cuir chevelu","duration":"~ 1 h à 1 h 30","price":"XX\u00a0€"} /-->
+<!-- wp:wpg/price {"icon":"heart","name":"Séance cheveux longs / adulte","description":"Élimination totale des poux et lentes","duration":"~ 1 h 30 à 2 h 30","price":"XX\u00a0€"} /-->
+<!-- wp:wpg/price {"icon":"check","name":"Séance de contrôle","description":"À 7-10 jours, pour valider la fin du traitement","duration":"~ 20 min","price":"XX\u00a0€"} /-->
 <!-- /wp:wpg/prices -->
 
 <!-- wp:wpg/difference -->
@@ -102,7 +102,7 @@
 <!-- wp:wpg/faq -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Comment se déroule une séance ?</summary><!-- wp:paragraph -->
-<p>[Réponse à rédiger avec M&amp;F Expert]</p>
+<p>Nous commençons par un diagnostic du cuir chevelu (15 à 20 minutes), puis nous retirons poux et lentes à la main et au peigne, sans produits chimiques. Comptez environ 1 h à 1 h 30 pour des cheveux courts et 1 h 30 à 2 h 30 pour des cheveux longs. Une séance de contrôle à 7-10 jours valide la fin du traitement.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --><!-- wp:details -->
 <details class="wp-block-details"><summary>Comment reconnaître les poux et les lentes ?</summary><!-- wp:paragraph -->

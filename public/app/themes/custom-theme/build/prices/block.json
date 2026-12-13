@@ -6,7 +6,7 @@
   "title": "Tarifs",
   "category": "wpg",
   "icon": "money-alt",
-  "description": "Grille de tarifs en cartes (accueil) ou en liste sur deux colonnes, avec une mention et un bouton d’appel.",
+  "description": "Grille de tarifs en cartes (accueil), en liste sur deux colonnes ou en lignes détaillées par catégorie (durée, prix « à partir de »), avec une mention et un bouton d’appel.",
   "keywords": [
     "tarifs",
     "prix",
@@ -22,7 +22,8 @@
       "type": "string",
       "enum": [
         "cards",
-        "list"
+        "list",
+        "rows"
       ],
       "default": "cards"
     },

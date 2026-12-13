@@ -528,7 +528,7 @@ return array(
 		'title' => 'Tarif',
 		'category' => 'wpg',
 		'icon' => 'tag',
-		'description' => 'Une ligne de tarif : icône, nom, description et prix (dans un bloc Tarifs).',
+		'description' => 'Une ligne de tarif : icône, nom, description, durée et prix (dans un bloc Tarifs).',
 		'textdomain' => 'wp-gutenberg',
 		'parent' => array(
 			'wpg/prices'
@@ -565,6 +565,18 @@ return array(
 				'type' => 'string',
 				'default' => '[PRIX]'
 			),
+			'pricePrefix' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'duration' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'showClock' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
 			'name' => array(
 				'type' => 'string',
 				'default' => ''
@@ -589,7 +601,7 @@ return array(
 		'title' => 'Tarifs',
 		'category' => 'wpg',
 		'icon' => 'money-alt',
-		'description' => 'Grille de tarifs en cartes (accueil) ou en liste sur deux colonnes, avec une mention et un bouton d’appel.',
+		'description' => 'Grille de tarifs en cartes (accueil), en liste sur deux colonnes ou en lignes détaillées par catégorie (durée, prix « à partir de »), avec une mention et un bouton d’appel.',
 		'keywords' => array(
 			'tarifs',
 			'prix',
@@ -605,7 +617,8 @@ return array(
 				'type' => 'string',
 				'enum' => array(
 					'cards',
-					'list'
+					'list',
+					'rows'
 				),
 				'default' => 'cards'
 			),

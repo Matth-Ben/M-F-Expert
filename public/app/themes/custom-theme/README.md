@@ -32,7 +32,7 @@ custom-theme/
 │   └── socials.php          Réseaux sociaux proposés dans « Pied de page » (Facebook, Instagram)
 ├── includes/                Classes PHP (namespace WPGutenberg\)
 │   ├── Theme.php            Liste des services
-│   ├── Core/                Setup, Assets, Vite, Cleanup, Media, ContactLinks (#appeler / #chat)
+│   ├── Core/                Setup, Assets, Vite, Cleanup, Media, ContactLinks (#appeler / #chat / #email)
 │   ├── Editor/              Blocks (auto-registration), Editor (config éditeur)
 │   ├── Admin/               OptionsPage (base des pages de réglages) : Coordonnées, Bandeau d'annonce, En-tête, Pied de page
 │   ├── Forms/               ContactForm (traitement du formulaire du bloc Contact)
@@ -116,9 +116,9 @@ Trois entrées du menu d'administration (visibles par le rôle Client), construi
 | En-tête | `Admin\Header` | image du logo (remplace aussi le grand logo des heros), texte à côté du logo, bouton (afficher, texte, lien, icône) | `wpg_header()`, `wpg_logo()`, `wpg_logo_url()` |
 | Pied de page | `Admin\Footer` | signature, bouton, affichage des coordonnées, réseaux sociaux, copyright | `wpg_footer()`, `wpg_socials()` |
 
-Les liens des boutons acceptent `#appeler`, `#chat`, une adresse de page ou une URL (`wpg_link_url()`). Les liens du menu principal et des mentions légales restent dans Apparence > Menus.
+Les liens des boutons acceptent `#appeler`, `#chat`, `#email`, une adresse de page ou une URL (`wpg_link_url()`). Les liens du menu principal et des mentions légales restent dans Apparence > Menus.
 
-Dans un bloc Bouton, l'URL **`#appeler`** devient le lien `tel:` du numéro saisi (ou la page Contact tant qu'il est vide) et **`#chat`** le lien du chat (`includes/Core/ContactLinks.php`), avec l'icône correspondante.
+Dans un bloc Bouton, l'URL **`#appeler`** devient le lien `tel:` du numéro saisi (ou la page Contact tant qu'il est vide), **`#chat`** le lien du chat et **`#email`** un lien `mailto:` vers l’e-mail des Coordonnées (`includes/Core/ContactLinks.php`), avec l'icône correspondante.
 
 ## Blocs v2
 
@@ -134,7 +134,7 @@ Dans un bloc Bouton, l'URL **`#appeler`** devient le lien `tel:` du numéro sais
 | C4 | `wpg/steps` › `wpg/step` | Méthode en étapes numérotées |
 | C5 | `wpg/team` › `wpg/team-member` | Équipe |
 | D1 / D2 | `wpg/services` › `wpg/service`, `wpg/service-family` | Cartes de prestations (grille accueil ou détaillées) |
-| D3 / D4 | `wpg/prices` › `wpg/price` | Tarifs en cartes ou en liste |
+| D3 / D4 | `wpg/prices` › `wpg/price` | Tarifs en cartes, en liste ou en lignes par catégorie (durée, « À partir de ») |
 | D5 | `wpg/included` › `wpg/feature` | Inclus dans chaque prestation |
 | D6 | `wpg/info-box` | Encart d'information (réserver et régler) |
 | E1 | `wpg/articles` | Derniers articles (conseils) |

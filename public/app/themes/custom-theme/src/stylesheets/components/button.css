@@ -134,13 +134,13 @@
 
 /*
  * core/button has no icon option. Pictograms are added from the link target, like the mockups:
- * - phone: tel: links and the `#appeler` token, chat: the `#chat` token;
+ * - phone: tel: links and the `#appeler` token, chat: the `#chat` token, mail: mailto: links and the `#email` token;
  * - front: includes/Core/ContactLinks.php resolves the token and sets data-icon on the <a>;
  * - editor: the button is a <div> without href, src/editor/index.js sets data-icon on the block wrapper.
  * Mask = currentColor.
  */
-.wp-block-button__link:is([href^="tel:"], [data-icon="phone"], [data-icon="chat"])::before,
-.wp-block-button:is([data-icon="phone"], [data-icon="chat"]) > .wp-block-button__link::before {
+.wp-block-button__link:is([href^="tel:"], [href^="mailto:"], [data-icon="phone"], [data-icon="chat"], [data-icon="mail"])::before,
+.wp-block-button:is([data-icon="phone"], [data-icon="chat"], [data-icon="mail"]) > .wp-block-button__link::before {
 	content: "";
 	flex: none;
 	width: 1.125rem;
@@ -157,6 +157,11 @@
 .wp-block-button__link[data-icon="chat"],
 .wp-block-button[data-icon="chat"] > .wp-block-button__link {
 	--btn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 20A9 9 0 1 0 4 16.1L2 22z'/%3E%3C/svg%3E");
+}
+
+.wp-block-button__link:is([href^="mailto:"], [data-icon="mail"]),
+.wp-block-button[data-icon="mail"] > .wp-block-button__link {
+	--btn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-10 6L2 7'/%3E%3C/svg%3E");
 }
 
 /*

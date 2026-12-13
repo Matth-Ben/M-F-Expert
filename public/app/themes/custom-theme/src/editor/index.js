@@ -17,9 +17,9 @@ keepHeroFirst();
 
 /**
  * Button icons in the editor (same as the front, see components/button.css): `data-icon` on the Button block
- * wrapper when its link is the `#appeler` / `#chat` token or a tel: link.
+ * wrapper when its link is the `#appeler` / `#chat` / `#email` token or a tel: / mailto: link.
  */
-const BUTTON_ICONS = { '#appeler': 'phone', '#chat': 'chat' };
+const BUTTON_ICONS = { '#appeler': 'phone', '#chat': 'chat', '#email': 'mail' };
 
 /**
  * Button option « Flèche après le texte » (sidebar): toggles the `has-arrow` class (components/button.css),
@@ -69,7 +69,7 @@ addFilter(
 	createHigherOrderComponent(
 		(BlockListBlock) => (props) => {
 			const url = props.name === 'core/button' ? props.attributes.url ?? '' : '';
-			const icon = BUTTON_ICONS[url] ?? (url.startsWith('tel:') ? 'phone' : null);
+			const icon = BUTTON_ICONS[url] ?? (url.startsWith('tel:') ? 'phone' : url.startsWith('mailto:') ? 'mail' : null);
 
 			return icon ? <BlockListBlock {...props} wrapperProps={{ ...props.wrapperProps, 'data-icon': icon }} /> : <BlockListBlock {...props} />;
 		},

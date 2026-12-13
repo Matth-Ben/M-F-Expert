@@ -6,13 +6,16 @@
 	"title": "Tarif",
 	"category": "wpg",
 	"icon": "tag",
-	"description": "Une ligne de tarif : icône, nom, description et prix (dans un bloc Tarifs).",
+	"description": "Une ligne de tarif : icône, nom, description, durée et prix (dans un bloc Tarifs).",
 	"textdomain": "wp-gutenberg",
 	"parent": ["wpg/prices"],
 	"usesContext": ["wpg/pricesLayout", "wpg/pricesHeader"],
 	"attributes": {
 		"icon": { "type": "string", "enum": ["arrow", "calendar", "car", "chat", "check", "clock", "heart", "home", "mail", "phone", "pin", "plus", "quote", "search", "shield", "star", "users"], "default": "check" },
 		"price": { "type": "string", "default": "[PRIX]" },
+		"pricePrefix": { "type": "string", "default": "" },
+		"duration": { "type": "string", "default": "" },
+		"showClock": { "type": "boolean", "default": true },
 		"name": { "type": "string", "default": "" },
 		"description": { "type": "string", "default": "" }
 	},

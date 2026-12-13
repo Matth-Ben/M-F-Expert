@@ -653,11 +653,6 @@ msgctxt "Pattern title"
 msgid "Tarifs"
 msgstr "Tarifs"
 
-#: patterns/tarifs.php
-msgctxt "Pattern description"
-msgid "Tarifs v2 : liste de tarifs, inclus, réserver et régler, appel à l'action."
-msgstr "Tarifs v2 : liste de tarifs, inclus, réserver et régler, appel à l'action."
-
 #: build/articles/index.js:1
 msgid "Articles"
 msgstr "Articles"
@@ -980,10 +975,6 @@ msgstr "Sans en-tête, les noms des tarifs deviennent des titres de niveau 2."
 #: build/prices/index.js:1
 msgid "Button link"
 msgstr "Lien du bouton"
-
-#: build/prices/index.js:1
-msgid "Leave empty to call the phone number set in Settings > Contact details."
-msgstr "Laisser vide pour appeler le numéro défini dans Réglages > Coordonnées."
 
 #: build/prices/index.js:1
 msgid "Note (optional)…"
@@ -1362,20 +1353,10 @@ msgctxt "block title"
 msgid "Tarif"
 msgstr "Tarif"
 
-#: build/price/block.json
-msgctxt "block description"
-msgid "Une ligne de tarif : icône, nom, description et prix (dans un bloc Tarifs)."
-msgstr "Une ligne de tarif : icône, nom, description et prix (dans un bloc Tarifs)."
-
 #: build/prices/block.json
 msgctxt "block title"
 msgid "Tarifs"
 msgstr "Tarifs"
-
-#: build/prices/block.json
-msgctxt "block description"
-msgid "Grille de tarifs en cartes (accueil) ou en liste sur deux colonnes, avec une mention et un bouton d’appel."
-msgstr "Grille de tarifs en cartes (accueil) ou en liste sur deux colonnes, avec une mention et un bouton d’appel."
 
 #: build/prices/block.json
 msgctxt "block keyword"
@@ -1787,10 +1768,6 @@ msgstr "Les liens du menu se modifient dans <a href=\"%s\">Apparence > Menus</a>
 msgid "Button text"
 msgstr "Texte du bouton"
 
-#: includes/Admin/OptionsPage.php:74
-msgid "<code>#appeler</code>: phone number of Settings > Contact details · <code>#chat</code>: chat link · or a page address (<code>/contact/</code>) or a full URL (<code>https://…</code>)."
-msgstr "<code>#appeler</code> : numéro de Réglages > Coordonnées · <code>#chat</code> : lien du chat · ou l’adresse d’une page (<code>/contact/</code>) ou une URL complète (<code>https://…</code>)."
-
 #: includes/Admin/OptionsPage.php:77
 msgid "Button icon"
 msgstr "Icône du bouton"
@@ -1818,3 +1795,58 @@ msgstr "Afficher une flèche après le texte"
 #: build/_editor/index.js:1
 msgid "For buttons leading to another page."
 msgstr "Pour les boutons qui mènent vers une autre page."
+
+#: build/price/render.php:78
+msgid "Duration:"
+msgstr "Durée :"
+
+#: includes/Admin/OptionsPage.php:74
+msgid "<code>#appeler</code>: phone number of Settings > Contact details · <code>#chat</code>: chat link · <code>#email</code>: email address · or a page address (<code>/contact/</code>) or a full URL (<code>https://…</code>)."
+msgstr "<code>#appeler</code> : numéro de Réglages > Coordonnées · <code>#chat</code> : lien du chat · <code>#email</code> : adresse e-mail · ou l’adresse d’une page (<code>/contact/</code>) ou une URL complète (<code>https://…</code>)."
+
+#: patterns/tarifs.php
+msgctxt "Pattern description"
+msgid "Tarifs : prise de rendez-vous, grille en lignes par catégorie (durée, prix), inclus, appel à l'action."
+msgstr "Tarifs : prise de rendez-vous, grille en lignes par catégorie (durée, prix), inclus, appel à l'action."
+
+#: build/price/index.js:1
+msgid "Show a clock before the duration"
+msgstr "Afficher une horloge avant la durée"
+
+#: build/price/index.js:1
+msgid "For a time (« ~ 20 min »), not for « Sur mesure » or « Par jour »."
+msgstr "Pour une durée (« ~ 20 min »), pas pour « Sur mesure » ou « Par jour »."
+
+#: build/price/index.js:1
+msgid "Duration (optional)…"
+msgstr "Durée (facultatif)…"
+
+#: build/price/index.js:1
+msgid "From (optional)"
+msgstr "À partir de (facultatif)"
+
+#: build/prices/index.js:1
+msgid "Detailed rows (one category per block)"
+msgstr "Lignes détaillées (une catégorie par bloc)"
+
+#: build/prices/index.js:1
+msgid "Category title…"
+msgstr "Titre de la catégorie…"
+
+#: build/prices/index.js:1
+msgid "Introduction text (optional)…"
+msgstr "Texte d’introduction (facultatif)…"
+
+#: build/price/block.json
+msgctxt "block description"
+msgid "Une ligne de tarif : icône, nom, description, durée et prix (dans un bloc Tarifs)."
+msgstr "Une ligne de tarif : icône, nom, description, durée et prix (dans un bloc Tarifs)."
+
+#: build/prices/block.json
+msgctxt "block description"
+msgid "Grille de tarifs en cartes (accueil), en liste sur deux colonnes ou en lignes détaillées par catégorie (durée, prix « à partir de »), avec une mention et un bouton d’appel."
+msgstr "Grille de tarifs en cartes (accueil), en liste sur deux colonnes ou en lignes détaillées par catégorie (durée, prix « à partir de »), avec une mention et un bouton d’appel."
+
+#: build/prices/index.js:1
+msgid "Leave empty to call the phone number set in Settings > Contact details. #email: email address, #chat: chat link."
+msgstr "Laisser vide pour appeler le numéro de Réglages > Coordonnées. #email : adresse e-mail, #chat : lien du chat."

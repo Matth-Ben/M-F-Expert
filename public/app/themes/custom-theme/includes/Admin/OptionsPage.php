@@ -71,7 +71,7 @@ abstract class OptionsPage {
 				'title'       => __( 'Button link', 'wp-gutenberg' ),
 				'type'        => 'link',
 				'default'     => '#appeler',
-				'description' => __( '<code>#appeler</code>: phone number of Settings > Contact details · <code>#chat</code>: chat link · or a page address (<code>/contact/</code>) or a full URL (<code>https://…</code>).', 'wp-gutenberg' ),
+				'description' => __( '<code>#appeler</code>: phone number of Settings > Contact details · <code>#chat</code>: chat link · <code>#email</code>: email address · or a page address (<code>/contact/</code>) or a full URL (<code>https://…</code>).', 'wp-gutenberg' ),
 			),
 			'button_icon'    => array(
 				'title'   => __( 'Button icon', 'wp-gutenberg' ),
